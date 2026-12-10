@@ -139,6 +139,10 @@ server {
 ```
 $sudo lsof -i -n -P | grep TCP
 ```
+### Always restart if changes does not work
+```
+$brew services restart nginx
+```
 ### Nginx Commands
 ```
 $brew services start nginx
