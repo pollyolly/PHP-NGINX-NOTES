@@ -113,7 +113,7 @@ Nginx Config:
 ```
 #/opt/homebrew/etc/nginx/servers/default
 server {
-        listen 8888;
+        listen 8888; #You should select unused Port Number
         server_name localhost 127.0.0.1;
         root /opt/homebrew/var/www;
         index index.php index.html index.htm;
@@ -134,6 +134,10 @@ server {
                 fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
         }
 }
+```
+### List Currently inused Ports
+```
+$sudo lsof -i -n -P | grep TCP
 ```
 ### Nginx Commands
 ```
