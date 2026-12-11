@@ -76,11 +76,18 @@ app/Controllers/Demo.php
 
 namespace App\Controllers;
 
+use App\Models\DemoModel;
+
 class Demo extends BaseController
 {
     public function index(): string
     {   
-        return view('demo');
+        $model = new DemoModel();
+        $members = $model->getMembers();
+        $data = array(
+            'members' => $members
+        );  
+        return view('demo', $data);
     }   
 }
 ```
@@ -91,11 +98,14 @@ app/Views/demo.php
     <title>Demo</title>
 </head>
 <body>
+<ul>
 <?php
-
-echo "<p>Demo Page</p>";
-
+//echo "<p>Demo Page</p>";
+foreach($members as $data):
 ?>
+<li><?php echo $data['first_name']; ?></li>
+<?php endforeach; ?>
+</ul>
 </body>
 </html>
 ```
@@ -108,6 +118,25 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 $routes->get('/demo', 'Demo::index');
+```
+app/Models/DemoModel.php
+```
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class DemoModel extends Model
+{
+    public $table = 'members';
+    public $primaryKey = 'id';
+    public function getMembers(){
+        return $this->select('first_name,last_name,date_membership')
+              //->where('membership_status','1')
+              ->findAll();
+    }   
+}
 ```
 Call in URL
 ```
