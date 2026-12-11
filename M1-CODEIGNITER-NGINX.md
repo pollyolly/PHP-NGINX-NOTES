@@ -48,3 +48,68 @@ server {
         }
 }
 ```
+### Sample .env
+```
+CI_ENVIRONMENT = development
+
+app.baseURL = 'http://localhost:8811/'
+
+database.default.hostname = localhost
+database.default.database = codeigniter_login
+database.default.username = root
+database.default.password = v68qwiX7Ft!d
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
+
+encryption.key =
+
+session.driver = 'CodeIgniter\Session\Handlers\FileHandler'
+session.savePath = null
+
+logger.threshold = 4
+```
+### Sample Demo
+app/Controllers/Demo.php
+```
+<?php
+
+namespace App\Controllers;
+
+class Demo extends BaseController
+{
+    public function index(): string
+    {   
+        return view('demo');
+    }   
+}
+```
+app/Views/demo.php
+```
+<html>
+<head>
+    <title>Demo</title>
+</head>
+<body>
+<?php
+
+echo "<p>Demo Page</p>";
+
+?>
+</body>
+</html>
+```
+app/Config/Routes.php
+```
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+
+/** @var RouteCollection $routes */
+$routes->get('/', 'Home::index');
+$routes->get('/demo', 'Demo::index');
+```
+Call in URL
+```
+http://localhost:8811/demo
+```
