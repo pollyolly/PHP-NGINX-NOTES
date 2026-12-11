@@ -3,10 +3,12 @@
 $php spark serve --port 8899
 ```
 ### Change Writable Permission
+Fix 500 Server Internal Error
 ```
 $chmod -R 777 writable
 ```
 ### Nginx Config
+http://localhost:8811/
 ```
 server {
         listen 8811;
