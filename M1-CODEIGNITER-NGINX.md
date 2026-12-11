@@ -10,7 +10,7 @@ $chmod -R 777 writable
 ### Unable to call views and controllers
 In .env change the CI_ENVIRONMENT to development
 ```
-#CI_ENVIRONMENT = development
+#CI_ENVIRONMENT = production
 CI_ENVIRONMENT = development
 ```
 ### Nginx Config
