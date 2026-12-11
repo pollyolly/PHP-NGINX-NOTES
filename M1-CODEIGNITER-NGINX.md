@@ -64,8 +64,8 @@ database.default.port = 3306
 
 encryption.key =
 
-session.driver = 'CodeIgniter\Session\Handlers\FileHandler'
-session.savePath = null
+#session.driver = 'CodeIgniter\Session\Handlers\FileHandler'
+#session.savePath = null
 
 logger.threshold = 4
 ```
