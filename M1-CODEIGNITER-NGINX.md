@@ -139,6 +139,39 @@ class DemoModel extends Model
     }   
 }
 ```
+### To use Database to store Session
+```
+#Create table session
+CREATE TABLE IF NOT EXISTS `ci_session` (
+    `id` varchar(128) NOT NULL,
+    `ip_address` varchar(45) NOT NULL,
+    `timestamp` timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    `data` blob NOT NULL,
+    KEY `ci_sessions_timestamp` (`timestamp`)
+);
+```
+app/Config/Session.php
+```
+<?php
+
+namespace Config;
+
+use CodeIgniter\Config\BaseConfig;
+use CodeIgniter\Session\Handlers\BaseHandler;
+use CodeIgniter\Session\Handlers\DatabaseHandler;
+
+class Session extends BaseConfig
+{
+    // Change the driver to DatabaseHandler
+    public string $driver = DatabaseHandler::class;
+
+    // Set the savePath to your table name
+    public string $savePath = 'ci_session'; //Required no 's'
+
+    // Optional: app/Config/Database.php if not using 'default'
+    public ?string $DBGroup = null;
+}
+```
 Call in URL
 ```
 http://localhost:8811/demo
