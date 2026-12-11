@@ -64,6 +64,7 @@ database.default.port = 3306
 
 encryption.key =
 
+#Comment this for session to work
 #session.driver = 'CodeIgniter\Session\Handlers\FileHandler'
 #session.savePath = null
 
