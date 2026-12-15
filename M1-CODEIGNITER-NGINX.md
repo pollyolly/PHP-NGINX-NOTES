@@ -23,6 +23,10 @@ server {
         #index index.php index.html index.htm;
         index index.php;
 
+        #file upload
+        client_max_body_size 10M;
+        client_body_buffer_size 10M;
+
         access_log /opt/homebrew/var/log/nginx/default_access.log;
         error_log  /opt/homebrew/var/log/nginx/default_error.log debug;
 
