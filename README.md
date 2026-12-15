@@ -6,6 +6,18 @@ $sudo apt update
 $sudo apt install nginx
 $sudo apt install php7.4-fpm
 ```
+### php.ini file upload
+```
+upload_max_filesize = 10M
+post_max_size = 10M
+max_input_time = 300
+max_execution_time = 300
+memory_limit = 700M
+```
+php.ini changes does not reflect
+```
+Shutdown or Restart your Computer
+```
 ### Adjust firewall
 ```vim
 $sudo ufw app list
@@ -21,10 +33,19 @@ $service nginx status
 $curl -4 icanhazip.com
 ```
 ### Commands
+Check or Test Nginx config if correct
+```
+$nginx -t
+```
+Ubuntu nginx commands
 ```vim
-$nginx -t (test nginx configuration if correct)
 $service nginx start|restart|reload|stop|status
 $service php7.4-fpm status 
+```
+Macbook M1 commands
+```vim
+$brew services restart nginx
+$brew services restart php #php-fpm
 ```
 ### Setup Server block
 ```vim
