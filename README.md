@@ -112,7 +112,7 @@ server {
 	ssl_certificate_key /etc/cloudflare_ssl/key.pem;
 
 	client_max_body_size 10M;
-    client_body_buffer_size 10M;
+	client_body_buffer_size 10M;
  
 	location / {
 		try_files $uri /index.php?$query_string; # >= Drupal 7
