@@ -65,6 +65,10 @@ Comment:
 
 ;cgi.fix_pathinfo=1
 ```
+php.ini changes does not reflected
+```
+Shutdown or Restart Macbook Air 
+```
 ### NginX
 Install nginx:
 ```
