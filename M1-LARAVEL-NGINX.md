@@ -29,6 +29,10 @@ server {
     access_log /opt/homebrew/var/log/nginx/default_access.log;
     error_log  /opt/homebrew/var/log/nginx/default_error.log debug;
 
+    #file upload
+    client_max_body_size 10M;
+    client_body_buffer_size 10M;
+
     #secure php file
     location / { 
             try_files $uri $uri/ /index.php?$query_string;
